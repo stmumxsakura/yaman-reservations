@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>YA-MAN Reservations</title>
+<style>
+:root{--navy:#14254a;--ink:#1c2b4d;--mid:#5b6b8c;--sky:#78aae8;--pale:#b1c6e6;--bg:#eef3fb;--card:#fff;--line:#d9e3f3;--ok:#1f8a5b;--warn:#b7791f;--bad:#b4333a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.4;padding-bottom:84px}
+button,input,textarea,select{font:inherit;color:inherit}
+header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+header .t{font-weight:700;letter-spacing:.14em;font-size:15px}
+header .s{font-size:12px;color:var(--pale);letter-spacing:.04em}
+header button{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px}
+main{max-width:620px;margin:0 auto;padding:16px}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin:22px 0 10px;font-weight:700}
+h2:first-child{margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.prod{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.prod.on{border-color:var(--navy);box-shadow:0 0 0 3px var(--pale)}
+.prod .n{flex:1;font-weight:600}
+.prod .p{text-align:right;font-weight:700;white-space:nowrap}
+.prod .w{display:block;font-weight:400;font-size:12px;color:var(--mid);text-decoration:line-through}
+.prod .left{display:block;font-weight:400;font-size:12px;color:var(--mid)}
+.prod[disabled]{opacity:.45}
+label{display:block;font-size:13px;font-weight:600;color:var(--mid);margin:12px 0 6px}
+input[type=text],input[type=tel],input[type=password],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;outline:none}
+input:focus,textarea:focus{border-color:var(--sky)}
+.tog{display:flex;align-items:center;gap:12px;background:#f5f8fd;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:6px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--navy)}
+.tog b{display:block}.tog span{font-size:13px;color:var(--mid)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-weight:700;font-size:16px;background:var(--navy);color:#fff;cursor:pointer;margin-top:14px}
+.btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.ok{background:var(--ok)}
+.btn.soft{background:#f5f8fd;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+.btn.danger{background:#fff;color:var(--bad);border:1.5px solid #e6c3c5;font-weight:600}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.total b{font-size:26px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:14px 6px 12px;font-size:13px;font-weight:600;color:var(--mid);cursor:pointer;border-top:3px solid transparent}
+nav button.on{color:var(--navy);border-top-color:var(--navy)}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.pill.Waiting{background:#fdf3dc;color:var(--warn)}.pill.Paid{background:#dff3ea;color:var(--ok)}.pill.Cancelled{background:#f6e1e2;color:var(--bad)}
+.res{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:8px;cursor:pointer}
+.res .a{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.res .a b{font-size:15px}.res .b{font-size:13px;color:var(--mid);margin-top:3px}
+.chips{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--mid);cursor:pointer}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.qr{background:#fff;border-radius:16px;padding:14px;display:flex;justify-content:center}
+.qr svg{width:min(72vw,300px);height:auto;display:block}
+.center{text-align:center}
+.big{font-size:30px;font-weight:800;margin:6px 0 2px}
+.muted{color:var(--mid);font-size:13px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;font-weight:700}
+.steps{margin:0;padding-left:20px;font-size:14px}.steps li{margin:4px 0}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--mid)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mid)}
+.msg{background:#fdf3dc;color:#6b4a0c;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.msg.bad{background:#f6e1e2;color:var(--bad)}
+.login{max-width:380px;margin:12vh auto 0;padding:0 20px;text-align:center}
+.login h1{font-size:22px;letter-spacing:.2em;margin:0 0 4px;color:var(--navy)}
+.hide{display:none!important}
+#busy{position:fixed;inset:0;background:rgba(20,37,74,.25);display:flex;align-items:center;justify-content:center;z-index:20}
+#busy div{background:#fff;border-radius:14px;padding:16px 22px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="busy" class="hide"><div>One moment…</div></div>
+
+<div id="login" class="login">
+  <h1>YA-MAN</h1>
+  <div class="muted">Booth reservations · Side Quest</div>
+  <label for="pin" style="text-align:left;margin-top:28px">PIN</label>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter your PIN">
+  <div id="lerr" class="msg bad hide" style="margin-top:12px"></div>
+  <button class="btn" id="go">Open</button>
+</div>
+
+<div id="app" class="hide">
+<header><div><div class="t">YA-MAN</div><div class="s">Booth reservations</div></div><button id="out">Lock</button></header>
+<main>
+  <section id="v-new">
+    <div id="nmsg" class="msg bad hide"></div>
+    <h2>1 · Products · tap one or more</h2>
+    <div id="prods"></div>
+    <label class="tog"><input type="checkbox" id="vch"><span><b style="color:var(--ink);font-size:15px">Customer has a 10% voucher</b>Optional. Tick only if they hand you a voucher paper.</span></label>
+    <h2>2 · Customer</h2>
+    <div class="card">
+      <label for="cname" style="margin-top:0">Full name</label><input id="cname" type="text" autocomplete="off">
+      <label for="cphone">WhatsApp number, with country code</label><input id="cphone" type="tel" placeholder="+974…" autocomplete="off">
+      <label for="ccity">Delivery city and country</label><input id="ccity" type="text" placeholder="Doha, Qatar" autocomplete="off">
+      <label for="cnote">Note (optional)</label><input id="cnote" type="text" autocomplete="off">
+      <label for="staff">Your name</label><input id="staff" type="text" autocomplete="off">
+      <div class="total"><span class="muted">Customer pays online</span><b id="tot">—</b></div>
+      <div class="muted" style="text-align:right">+ SAR 71 delivery to Qatar, added at checkout</div>
+    </div>
+    <button class="btn" id="create">Create reservation</button>
+  </section>
+
+  <section id="v-pay" class="hide">
+    <div class="card center">
+      <div class="muted" id="pid"></div>
+      <div style="font-weight:700;font-size:18px;margin-top:4px" id="pprod"></div>
+      <div class="big" id="pprice"></div>
+      <div class="muted" id="ptier"></div>
+      <div class="qr" id="pqr" style="margin-top:12px"></div>
+      <div class="muted" style="margin-top:8px">Code <span class="code" id="pcode"></span></div>
+      <div class="muted" id="pmulti" style="margin-top:4px"></div>
+    </div>
+    <div class="card">
+      <ol class="steps">
+        <li>The customer scans the QR with their phone camera.</li>
+        <li>Checkout opens with the booth price already applied.</li>
+        <li>They fill in the address and pay. Check the price before they pay.</li>
+        <li>When you see the “Thank you” page, tap <b>Customer paid</b>.</li>
+      </ol>
+    </div>
+    <div class="row"><button class="btn alt" id="pwa" style="margin-top:0">Send on WhatsApp</button><button class="btn alt" id="pcopy" style="margin-top:0">Copy link</button></div>
+    <div id="paybox">
+      <label for="pord">Order number from the Thank-you page (optional)</label><input id="pord" type="text" autocomplete="off" placeholder="#1234">
+      <button class="btn ok" id="ppaid">Customer paid ✓</button>
+    </div>
+    <label class="tog" id="giftrow"><input type="checkbox" id="pgift"><span><b style="color:var(--ink);font-size:15px">Gift with reservation given</b></span></label>
+    <button class="btn soft" id="pback">Done · back to list</button>
+    <button class="btn danger" id="pcancel">Cancel this reservation</button>
+  </section>
+
+  <section id="v-list" class="hide">
+    <div class="chips" id="filt"></div>
+    <input id="search" type="text" placeholder="Search name, phone or number" style="margin-bottom:12px">
+    <div id="list"></div>
+  </section>
+
+  <section id="v-sum" class="hide">
+    <div class="stat" id="stat"></div>
+    <h2>By product</h2>
+    <div class="card" style="padding:8px 12px"><table id="tbl"></table></div>
+    <div id="mgr" class="hide">
+      <a class="btn alt" id="sheet" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open the Google Sheet</a>
+      <button class="btn soft" id="csv">Download reservations (CSV)</button>
+    </div>
+    <button class="btn soft" id="refresh">Refresh</button>
+    <div class="muted center" id="stime" style="margin-top:10px"></div>
+  </section>
+</main>
+<nav>
+  <button data-v="new" class="on">New</button>
+  <button data-v="list">Reservations</button>
+  <button data-v="sum">Summary</button>
+</nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js" integrity="sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA" crossorigin="anonymous"></script>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbzzvjuKpYJ1vLC1597lL4GgWbethWEomdFs0wzhR-Ucdiupzv-oGZGZxCpH3I9dAyfp/exec';
+var S={pin:'',role:'',products:[],free:{},list:[],sel:[],cur:'',filter:'Waiting',time:''};
+var $=function(id){return document.getElementById(id)};
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function money(n){return 'SAR '+Number(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+function busy(b){$('busy').classList.toggle('hide',!b)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function call(body){
+  body.pin=S.pin;busy(true);
+  return fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+    .then(function(r){return r.json()})
+    .then(function(d){busy(false);if(d.ok){if(d.sheet)S.sheet=d.sheet;S.role=d.role;S.products=d.products;S.free=d.free;S.list=d.list;S.time=d.time}return d})
+    .catch(function(){busy(false);return {ok:false,err:'net'}});
+}
+var ERR={pin:'Wrong PIN.',locked:'Too many wrong tries. Wait 10 minutes.',net:'No connection. Check the internet and try again.',nocodes:'No booth codes left for this product. Tell the manager.',missing:'Name and WhatsApp number are needed.',manager:'Only the manager can change a paid reservation.'};
+function errText(d){return ERR[d.err]||'Something went wrong. Try again.'}
+
+function login(){
+  S.pin=$('pin').value.trim();if(!S.pin)return;
+  call({a:'sync'}).then(function(d){
+    if(!d.ok){$('lerr').textContent=errText(d);$('lerr').classList.remove('hide');return}
+    store('ym_pin',S.pin);$('login').classList.add('hide');$('app').classList.remove('hide');
+    $('staff').value=store('ym_staff')||'';render();show('new');
+  });
+}
+function show(v){
+  ['new','pay','list','sum'].forEach(function(x){$('v-'+x).classList.toggle('hide',x!==v)});
+  var navs=document.querySelectorAll('nav button');for(var i=0;i<navs.length;i++)navs[i].classList.toggle('on',navs[i].dataset.v===v||(v==='pay'&&navs[i].dataset.v==='list'));
+  window.scrollTo(0,0);
+}
+function tier(){return $('vch').checked?'voucher':'booth'}
+function render(){renderProds();renderList();renderSum()}
+function renderProds(){
+  var box=$('prods');box.textContent='';var t=tier();
+  S.products.forEach(function(p){
+    var left=S.free[p.key+'|'+t]||0;
+    var on=S.sel.indexOf(p.key)>=0;var b=el('button','prod'+(on?' on':''));b.type='button';if(!left)b.disabled=true;
+    var n=el('span','n',p.name);n.appendChild(el('span','left',left?left+' booth codes left':'No codes left'));
+    var pr=el('span','p',money(t==='voucher'?p.voucher:p.booth));pr.appendChild(el('span','w','Website '+money(p.web)));
+    b.appendChild(n);b.appendChild(pr);
+    b.onclick=function(){var i=S.sel.indexOf(p.key);if(i>=0)S.sel.splice(i,1);else S.sel.push(p.key);renderProds()};box.appendChild(b);
+  });
+  var sum=0;S.sel.forEach(function(k){var p=prod(k);if(p)sum+=t==='voucher'?p.voucher:p.booth});$('tot').textContent=S.sel.length?money(Math.round(sum*100)/100):'—';
+}
+function has(r,p){return r.product.split(' + ').indexOf(p.name)>=0}
+function prod(k){for(var i=0;i<S.products.length;i++)if(S.products[i].key===k)return S.products[i];return null}
+function find(id){for(var i=0;i<S.list.length;i++)if(S.list[i].id===id)return S.list[i];return null}
+
+function create(){
+  var m=$('nmsg');m.classList.add('hide');
+  var name=$('cname').value.trim(),phone=$('cphone').value.trim(),staff=$('staff').value.trim();
+  var bad=!S.sel.length?'Choose at least one product.':!name?'Add the customer name.':phone.replace(/\D/g,'').length<8?'Add the WhatsApp number with the country code.':!staff?'Add your name.':'';
+  if(bad){m.textContent=bad;m.classList.remove('hide');window.scrollTo(0,0);return}
+  store('ym_staff',staff);
+  var ref=store('ym_ref');if(!ref){ref=Date.now().toString(36)+Math.random().toString(36).slice(2,8);store('ym_ref',ref)}
+  call({a:'create',ref:ref,products:S.sel,tier:tier(),name:name,phone:phone,city:$('ccity').value,note:$('cnote').value,staff:staff}).then(function(d){
+    if(!d.ok){m.textContent=errText(d);m.classList.remove('hide');window.scrollTo(0,0);if(d.err!=='net')store('ym_ref',null);return}
+    store('ym_ref',null);
+    ['cname','cphone','ccity','cnote'].forEach(function(i){$(i).value=''});$('vch').checked=false;S.sel=[];
+    render();openRes(d.id);
+  });
+}
+function openRes(id){
+  var r=find(id);if(!r)return;S.cur=id;
+  $('pid').textContent=r.id+' · '+r.name+' · '+r.created;
+  $('pprod').textContent=r.product;$('pprice').textContent=money(r.price);
+  $('ptier').textContent=r.tier+' price · delivery added at checkout';
+  $('pcode').textContent=r.code;$('pmulti').textContent=r.code.indexOf(',')>=0?'If a price is not reduced at checkout, type its code in the discount box.':'';
+  var q=qrcode(0,'M');q.addData(r.link);q.make();$('pqr').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});
+  $('pord').value=r.order||'';$('pgift').checked=r.gift==='Yes';
+  var paid=r.status==='Paid',canc=r.status==='Cancelled';
+  $('ppaid').textContent=paid?'Paid ✓ · save order number':'Customer paid ✓';
+  $('paybox').classList.toggle('hide',canc);$('giftrow').classList.toggle('hide',!paid);
+  $('pcancel').classList.toggle('hide',canc||(paid&&S.role!=='m'));
+  $('pqr').style.opacity=canc?.25:1;
+  if(canc)$('ptier').textContent='Cancelled';
+  show('pay');
+}
+function upd(f,then){call({a:'update',id:S.cur,f:f}).then(function(d){if(!d.ok){alertMsg(errText(d));return}render();if(then)then();else openRes(S.cur)})}
+function alertMsg(t){var m=$('nmsg');m.textContent=t;m.classList.remove('hide');show('new')}
+function waLink(r){var n=r.phone.replace(/\D/g,'').replace(/^00/,'');return 'https://wa.me/'+n+'?text='+encodeURIComponent('YA-MAN Arabia · Side Quest booth reservation '+r.id+'\n'+r.product+' · booth price '+money(r.price)+'\nPay here: '+r.link)}
+
+function renderList(){
+  var fb=$('filt');fb.textContent='';
+  ['Waiting','Paid','Cancelled','All'].forEach(function(f){
+    var n=f==='All'?S.list.length:S.list.filter(function(r){return r.status===f}).length;
+    var b=el('button',S.filter===f?'on':'',f+' '+n);b.onclick=function(){S.filter=f;renderList()};fb.appendChild(b);
+  });
+  var q=$('search').value.trim().toLowerCase(),box=$('list');box.textContent='';
+  var rows=S.list.filter(function(r){return (S.filter==='All'||r.status===S.filter)&&(!q||(r.name+' '+r.phone+' '+r.id+' '+r.code).toLowerCase().indexOf(q)>=0)}).reverse();
+  if(!rows.length){box.appendChild(el('div','muted center','Nothing here yet.'));return}
+  rows.forEach(function(r){
+    var b=el('button','res');var a=el('div','a');a.appendChild(el('b','',r.name));a.appendChild(el('span','pill '+r.status,r.status));
+    b.appendChild(a);b.appendChild(el('div','b',r.id+' · '+r.product+' · '+money(r.price)+(r.gift==='Yes'?' · gift given':'')));
+    b.appendChild(el('div','b',r.created+' · '+r.staff+(r.order?' · order '+r.order:'')));
+    b.onclick=function(){openRes(r.id)};box.appendChild(b);
+  });
+}
+function renderSum(){
+  var paid=S.list.filter(function(r){return r.status==='Paid'}),wait=S.list.filter(function(r){return r.status==='Waiting'});
+  var tot=paid.reduce(function(s,r){return s+r.price},0);
+  var st=$('stat');st.textContent='';
+  [[paid.length,'Paid'],[wait.length,'Waiting'],[money(tot),'Paid total']].forEach(function(x){var d=el('div');d.appendChild(el('b','',String(x[0])));d.appendChild(el('span','',x[1]));st.appendChild(d)});
+  var t=$('tbl');t.textContent='';var h=el('tr');['Product','Paid','Waiting','Codes left'].forEach(function(x){h.appendChild(el('th','',x))});t.appendChild(h);
+  S.products.forEach(function(p){
+    var tr=el('tr');tr.appendChild(el('td','',p.name));
+    tr.appendChild(el('td','',String(paid.filter(function(r){return has(r,p)}).length)));
+    tr.appendChild(el('td','',String(wait.filter(function(r){return has(r,p)}).length)));
+    tr.appendChild(el('td','',(S.free[p.key+'|booth']||0)+' / '+(S.free[p.key+'|voucher']||0)));t.appendChild(tr);
+  });
+  $('mgr').classList.toggle('hide',S.role!=='m');if(S.sheet&&/^https:\/\//.test(S.sheet))$('sheet').href=S.sheet;$('stime').textContent='Codes left = booth price / with 10% voucher · updated '+S.time+' (Doha)';
+}
+function csv(){
+  var cols=['id','created','staff','name','phone','city','product','tier','price','code','status','paidAt','order','gift','note'];
+  var esc=function(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v)&&isNaN(Number(v)))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  var out=[cols.join(',')].concat(S.list.map(function(r){return cols.map(function(c){return esc(r[c])}).join(',')})).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out],{type:'text/csv'}));a.download='yaman-reservations.csv';document.body.appendChild(a);a.click();a.remove();
+}
+
+$('go').onclick=login;$('pin').onkeydown=function(e){if(e.key==='Enter')login()};
+$('out').onclick=function(){store('ym_pin',null);location.reload()};
+$('vch').onchange=renderProds;$('create').onclick=create;
+$('ppaid').onclick=function(){upd({status:'Paid',order:$('pord').value})};
+$('pgift').onchange=function(){upd({gift:$('pgift').checked})};
+$('pcancel').onclick=function(){if(confirm('Cancel this reservation? Its code will not be reused.'))upd({status:'Cancelled'})};
+$('pback').onclick=function(){call({a:'sync'}).then(function(){render();show('list')})};
+$('pwa').onclick=function(){var r=find(S.cur);if(r)window.open(waLink(r),'_blank','noopener')};
+$('pcopy').onclick=function(){var r=find(S.cur);if(!r)return;var done=function(){$('pcopy').textContent='Copied';setTimeout(function(){$('pcopy').textContent='Copy link'},1500)};
+  if(navigator.clipboard)navigator.clipboard.writeText(r.link).then(done,function(){prompt('Copy this link',r.link)});else prompt('Copy this link',r.link)};
+$('search').oninput=renderList;
+$('refresh').onclick=function(){call({a:'sync'}).then(render)};
+$('csv').onclick=csv;
+var navs=document.querySelectorAll('nav button');
+for(var i=0;i<navs.length;i++)navs[i].onclick=function(){var v=this.dataset.v;if(v==='new'){show(v);return}call({a:'sync'}).then(function(){render();show(v)})};
+var saved=store('ym_pin');if(saved){$('pin').value=saved;login()}
+})();
+</script>
+</body>
+</html>
